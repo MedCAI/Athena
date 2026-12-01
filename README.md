@@ -109,4 +109,4 @@ src/ssl_pcr/        Training data pipeline, encoder, heads and EMA trainer
 
 Keep clinical data, subject-level manifests, and predictions outside version control. The repository excludes these artifacts, generated experiment outputs, and local weights. The optional single-checkpoint distribution provides model tensors for inference. The VoCo initialization checkpoint and ATHENA training outputs serve different purposes and have separate file paths.
 
-**Encoder pretraining reference.** Wu L, Zhuang J, Chen H. *VoCo: A Simple-yet-Effective Volume Contrastive Learning Framework for 3D Medical Image Analysis*. CVPR 2024. [Paper](https://doi.org/10.1109/CVPR52733.2024.02158).
+**Encoder pretraining reference.** Wu L, Zhuang J, Chen H. *Large-Scale 3D Medical Image Pre-Training With Geometric Context Priors*. IEEE Transactions on Pattern Analysis and Machine Intelligence. 2026, 48(3), 3801–3818. [Paper](https://doi.org/10.1109/TPAMI.2025.3639593).
