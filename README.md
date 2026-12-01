@@ -1,14 +1,20 @@
 <h1 align="center">ATHENA</h1>
-<p align="center"><strong>CT-based prediction of pathological complete response under two neoadjuvant therapies</strong></p>
+<p align="center"><strong>Pretreatment CT for treatment-specific response prediction in esophageal squamous cell carcinoma</strong></p>
 <p align="center">
-  <a href="#installation">Installation</a> ·
+  <a href="#study-overview">Study overview</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#training">Training</a> ·
-  <a href="#repository-layout">Repository</a> ·
+  <a href="#interpreting-the-outputs">Interpreting the outputs</a> ·
   <a href="#data-and-weights">Data and weights</a>
 </p>
 
-ATHENA takes a three-dimensional CT tumour ROI and returns two pCR scores for the same scan: one from the neoadjuvant chemoradiotherapy (NCRT) head and one from the neoadjuvant immunochemotherapy (NICT) head. The training code implements the VoCo-initialised SwinUNETR encoder, low-rank adaptation (LoRA), and the teacher–student training procedure. ATHENA is a research implementation.
+ATHENA estimates the probability of pathological complete response (pCR) under two neoadjuvant regimens from the same pretreatment contrast-enhanced CT. A VoCo-initialised 3D SwinUNETR encoder reads a tumour region of interest (ROI) and feeds separate heads for neoadjuvant chemoradiotherapy (NCRT) and neoadjuvant immunochemotherapy (NICT).
+
+## Study overview
+
+The accompanying retrospective study, *AI-guided neoadjuvant therapy tailoring from CT images reveals differential treatment benefit in esophageal squamous cell carcinoma*, included 1,893 patients with locally advanced, resectable esophageal squamous cell carcinoma (ESCC) from seven centres. The development cohort (511 patients) was used for five-fold cross-validation. The internal test cohort (57 patients) and external validation cohort (1,325 patients) were held out for evaluation.
+
+The study assessed discrimination against observed pCR within each treatment arm. It separately examined associations between agreement with the model's directional recommendation and observed pCR, overall survival, and disease-free survival. This repository provides CT preprocessing, model training and inference. The cohort-level statistical analyses and Grad-CAM figures are outside this repository's scope.
 
 ## Installation
 
@@ -28,7 +34,7 @@ python scripts/train_semi.py --help
 
 ## Quick start
 
-Place an ATHENA student checkpoint at `weights/last.pt`. The accompanying single-checkpoint archive contains a demonstration checkpoint from fold 0 of the original cross-validation run. A separately trained full-cohort checkpoint can be used with the same command.
+Place a compatible ATHENA student checkpoint at `weights/last.pt`. A checkpoint from a single cross-validation fold or a separately fitted full-cohort model can be used with the same command.
 
 ```bash
 python examples/create_demo.py
@@ -48,6 +54,12 @@ python -m athena.crop --ct private/ct.nii.gz --mask private/mask.nii.gz --output
 The crop expands the tumour bounding-box side lengths by a factor of 1.4. The model pipeline clips intensities to 50–400 HU, maps them to [0, 1], resamples to intermediate 1-mm isotropic spacing and resizes each ROI to 96 × 96 × 96 voxels.
 
 The inference manifest uses `case_id,roi_path`. IDs must be unique, de-identified strings. Relative image paths are resolved relative to the manifest's directory.
+
+## Interpreting the outputs
+
+The CLI exports the two treatment-specific pCR probabilities for each checkpoint. For the manuscript's five-model analysis, average the predictions across folds separately for each treatment, then compute **ΔpCR = mean NICT probability − mean NCRT probability**. The study selected a margin of 0.01 using out-of-fold predictions from the development cohort. It classified ΔpCR ≥ 0.01 as favouring NICT, ΔpCR ≤ −0.01 as favouring NCRT, and values between those bounds as no directional recommendation.
+
+The contrast is a model-based comparison. Concordance analyses use observed outcomes in a retrospective cohort and cannot establish the benefit a patient would experience if assigned the alternative regimen. ATHENA is intended for research use.
 
 ## Training
 
@@ -72,6 +84,8 @@ python scripts/train_semi.py --manifest data/cohort.csv --pretrained weights/VoC
 ```
 
 The split generator creates five shuffled folds stratified jointly by observed treatment and pCR. Use `--fold 0` to train only the first fold. To reuse an existing split, provide `data/folds/fold_0.csv` through `fold_4.csv` with the same columns and a `split` column containing `train` or `val`. The trainer stores outputs under `outputs/semi_lora/fold_N/`. Each directory contains per-epoch checkpoints, `best.pt` selected by validation ROC AUC, `last.pt`, and `history.csv`.
+
+The manuscript describes selecting checkpoints by validation ROC AUC. To use `best.pt` with the five-checkpoint CLI, copy each selected file into a separate inference directory as `fold_N/last.pt` and pass that directory to `--weights-dir`. This filename is the CLI's convention for locating the supplied checkpoint.
 
 To check the fold and training inputs with synthetic data, run:
 
@@ -107,6 +121,6 @@ src/ssl_pcr/        Training data pipeline, encoder, heads and EMA trainer
 
 ## Data and weights
 
-Keep clinical data, subject-level manifests, and predictions outside version control. The repository excludes these artifacts, generated experiment outputs, and local weights. The optional single-checkpoint distribution provides model tensors for inference. The VoCo initialization checkpoint and ATHENA training outputs serve different purposes and have separate file paths.
+Patient-level study data are available from the corresponding author upon reasonable request, subject to institutional review board approval from all participating centres. Keep clinical data, subject-level manifests, predictions, and local weights outside version control. Training uses a VoCo initialization checkpoint. Inference uses an ATHENA student checkpoint produced by training.
 
 **Encoder pretraining reference.** Wu L, Zhuang J, Chen H. *Large-Scale 3D Medical Image Pre-Training With Geometric Context Priors*. IEEE Transactions on Pattern Analysis and Machine Intelligence. 2026, 48(3), 3801–3818. [Paper](https://doi.org/10.1109/TPAMI.2025.3639593).
