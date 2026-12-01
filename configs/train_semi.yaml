@@ -1,0 +1,42 @@
+data:
+  manifest: data/cohort.csv
+  n_folds: 5
+  label_cols: [pCR]
+
+preprocess:
+  spatial_size: [96, 96, 96]
+  target_spacing: [1.0, 1.0, 1.0]
+  win_min: 50.0
+  win_max: 400.0
+
+encoder:
+  finetune_mode: lora
+  pretrained_path: weights/VoCo_B_SSL_head.pt
+  lora_rank: 16
+  lora_alpha: 32.0
+  use_checkpoint: true
+
+model:
+  hidden_dim: 256
+  head_depth: 2
+  dropout: 0.25
+
+training:
+  batch_size: 4
+  num_workers: 4
+  max_epochs: 80
+  patience: 20
+  lr: 0.001
+  lr_encoder: 0.0001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  ema_decay: 0.99
+  pseudo_threshold: 0.8
+  pseudo_temperature: 1.5
+  lambda_unsup: 0.5
+  rampup_epochs: 15
+  use_class_balance: true
+  max_pos_weight: 10.0
+
+output:
+  dir: outputs
