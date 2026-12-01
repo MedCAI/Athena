@@ -5,7 +5,8 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#training">Training</a> ·
   <a href="#interpreting-the-outputs">Interpreting the outputs</a> ·
-  <a href="#data-and-weights">Data and weights</a>
+  <a href="#data-and-weights">Data and weights</a> ·
+  <a href="#license">License</a>
 </p>
 
 ATHENA estimates the probability of pathological complete response (pCR) under two neoadjuvant regimens from the same pretreatment contrast-enhanced CT. A VoCo-initialised 3D SwinUNETR encoder reads a tumour region of interest (ROI) and feeds separate heads for neoadjuvant chemoradiotherapy (NCRT) and neoadjuvant immunochemotherapy (NICT).
@@ -124,3 +125,9 @@ src/ssl_pcr/        Training data pipeline, encoder, heads and EMA trainer
 Patient-level study data are available from the corresponding author upon reasonable request, subject to institutional review board approval from all participating centres. Keep clinical data, subject-level manifests, predictions, and local weights outside version control. Training uses a VoCo initialization checkpoint. Inference uses an ATHENA student checkpoint produced by training.
 
 **Encoder pretraining reference.** Wu L, Zhuang J, Chen H. *Large-Scale 3D Medical Image Pre-Training With Geometric Context Priors*. IEEE Transactions on Pattern Analysis and Machine Intelligence. 2026, 48(3), 3801–3818. [Paper](https://doi.org/10.1109/TPAMI.2025.3639593).
+
+## License
+
+ATHENA's source code and accompanying documentation are available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Noncommercial use, modification, and redistribution are permitted subject to the license terms. Commercial use is prohibited under this license.
+
+The license applies to the project's source code and documentation. Patient data and model checkpoints are outside its scope. Third-party components remain subject to their own licenses.
