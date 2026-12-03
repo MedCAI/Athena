@@ -1,6 +1,4 @@
-# ATHENA
-
-## Which Treatment Is More Likely to Work?
+# ATHENA: Which Treatment Is More Likely to Work?
 
 [🔬 Study overview](#study-overview) · [🚀 Quick start](#quick-start) · [📦 Model weights](weights/last.pt) · [🧠 Training](#training) · [📊 Interpreting the outputs](#interpreting-the-outputs) · [📄 License](#license)
 
