@@ -1,15 +1,19 @@
-<h1 align="center">ATHENA</h1>
-<p align="center"><strong>Pretreatment CT for treatment-specific response prediction in esophageal squamous cell carcinoma</strong></p>
-<p align="center">
-  <a href="#study-overview">🔬 Study overview</a> ·
-  <a href="#quick-start">🚀 Quick start</a> ·
-  <a href="#training">🧠 Training</a> ·
-  <a href="#interpreting-the-outputs">📊 Interpreting the outputs</a> ·
-  <a href="#data-and-weights">📦 Data and weights</a> ·
-  <a href="#license">📄 License</a>
-</p>
+# ATHENA
+
+## Which Treatment Is More Likely to Work?
+
+[🔬 Study overview](#study-overview) · [🚀 Quick start](#quick-start) · [📦 Model weights](weights/last.pt) · [🧠 Training](#training) · [📊 Interpreting the outputs](#interpreting-the-outputs) · [📄 License](#license)
+
+<img src="assets/athena-logo.png" align="right" width="230" alt="ATHENA logo featuring a helmeted profile">
+
+### Updates
+
+- **Inference weights available.** Start with the [synthetic CT demo](#quick-start) using the included checkpoint.
+- **Training code available.** See the [training guide](#training) for five-fold cross-validation and full-cohort fitting.
 
 ATHENA estimates the probability of pathological complete response (pCR) under two neoadjuvant regimens from the same pretreatment contrast-enhanced CT. A VoCo-initialised 3D SwinUNETR encoder reads a tumour region of interest (ROI) and feeds separate heads for neoadjuvant chemoradiotherapy (NCRT) and neoadjuvant immunochemotherapy (NICT).
+
+<br clear="both">
 
 ## Study overview
 
