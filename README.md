@@ -35,7 +35,14 @@ python scripts/train_semi.py --help
 
 ## Quick start
 
-Place a compatible ATHENA student checkpoint at `weights/last.pt`. A checkpoint from a single cross-validation fold or a separately fitted full-cohort model can be used with the same command.
+The repository includes an ATHENA inference checkpoint at [`weights/last.pt`](weights/last.pt), tracked with Git LFS (about 80 MiB). After cloning the repository, run the following from the repository root with Git LFS installed:
+
+```bash
+git lfs install --local
+git lfs pull --include="weights/last.pt"
+```
+
+Then run the synthetic CT demo with the downloaded checkpoint:
 
 ```bash
 python examples/create_demo.py
@@ -122,7 +129,9 @@ src/ssl_pcr/        Training data pipeline, encoder, heads and EMA trainer
 
 ## Data and weights
 
-Patient-level study data are available from the corresponding author upon reasonable request, subject to institutional review board approval from all participating centres. Keep clinical data, subject-level manifests, predictions, and local weights outside version control. Training uses a VoCo initialization checkpoint. Inference uses an ATHENA student checkpoint produced by training.
+Patient-level study data are available from the corresponding author upon reasonable request, subject to institutional review board approval from all participating centres. Keep clinical data, subject-level manifests, predictions, and locally generated checkpoints outside version control.
+
+The included `weights/last.pt` is a single ATHENA inference checkpoint. To run the five-model analysis, provide the five fold-specific checkpoints. To train ATHENA, provide a compatible VoCo initialization checkpoint.
 
 **Encoder pretraining reference.** Wu L, Zhuang J, Chen H. *Large-Scale 3D Medical Image Pre-Training With Geometric Context Priors*. IEEE Transactions on Pattern Analysis and Machine Intelligence. 2026, 48(3), 3801–3818. [Paper](https://doi.org/10.1109/TPAMI.2025.3639593).
 
