@@ -115,7 +115,7 @@ This mode fits every row in the supplied manifest and writes `outputs/semi_lora/
 
 ### Training objective
 
-ATHENA updates the teacher as an exponential moving average of the student parameters, following the Mean Teacher approach. The teacher predicts from a weakly augmented ROI. ATHENA filters these predictions by confidence and uses them to supervise the student on a strongly augmented view, following the weak-to-strong consistency approach in FixMatch. [Mean Teacher, Tarvainen and Valpola (NeurIPS 2017)](https://proceedings.neurips.cc/paper/2017/hash/68053af2923e00204c3ca7c6a3150cf7-Abstract.html). [FixMatch, Sohn et al. (NeurIPS 2020)](https://proceedings.neurips.cc/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html).
+ATHENA updates the teacher as an exponential moving average of the student parameters, following Mean Teacher ([Tarvainen and Valpola, 2017](https://proceedings.neurips.cc/paper/2017/hash/68053af2923e00204c3ca7c6a3150cf7-Abstract.html)). The teacher predicts from a weakly augmented ROI. ATHENA filters these predictions by confidence and uses them to supervise the student on a strongly augmented view, following the weak-to-strong consistency approach in FixMatch ([Sohn et al., 2020](https://proceedings.neurips.cc/paper/2020/hash/06964dce9addb1c5cb5d6e3d9838f733-Abstract.html)).
 
 The observed pCR outcome supervises the student's head for the treatment received through class-weighted binary cross-entropy. For the unreceived treatment, a ramped consistency loss supervises the corresponding student head using a confidence-filtered target that averages the teacher's hard pseudo-label and temperature-scaled soft probability.
 
